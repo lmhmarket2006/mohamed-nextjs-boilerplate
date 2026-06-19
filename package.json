@@ -14,6 +14,8 @@
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
     "db:seed": "tsx prisma/seed.ts",
+    "setup": "powershell -ExecutionPolicy Bypass -File ./scripts/setup.ps1",
+    "setup:github": "powershell -ExecutionPolicy Bypass -File ./scripts/setup-github.ps1",
     "test:e2e": "playwright test"
   },
   "dependencies": {

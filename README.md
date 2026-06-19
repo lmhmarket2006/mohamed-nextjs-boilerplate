@@ -21,11 +21,19 @@
 ## التثبيت
 
 ```bash
-git clone <repository-url>
-cd mohamed-boilerplate
+git clone https://github.com/lmhmarket2006/mohamed-nextjs-boilerplate.git
+cd mohamed-nextjs-boilerplate
 npm install
 cp .env.example .env
 ```
+
+**إعداد تلقائي (Windows):**
+
+```powershell
+npm run setup
+```
+
+راجع [SETUP.md](./SETUP.md) للتفاصيل (Neon، Resend، Stripe، GitHub).
 
 عدّل `.env` وخصوصًا:
 
