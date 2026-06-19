@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { dashboardNav } from "@/config/navigation";
 import { getOrganizationsOverview } from "@/lib/actions/organizations.actions";
@@ -11,6 +12,11 @@ export default async function DashboardGroupLayout({
   children: React.ReactNode;
 }>) {
   const user = await requireUser();
+
+  if (!user.onboardingCompleted) {
+    redirect("/onboarding");
+  }
+
   const overview = await getOrganizationsOverview();
   const organizations = overview.memberships.map((membership) => ({
     id: membership.organizationId,

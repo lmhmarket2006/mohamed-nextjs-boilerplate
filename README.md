@@ -80,24 +80,22 @@ npm run db:seed
 npm run test:e2e
 ```
 
-## ما يتضمنه القالب
+## ما يتضمنه القالب (v2.0)
 
 - واجهة عربية RTL + Dark Mode
 - تسجيل / دخول / خروج / استعادة كلمة المرور
-- **Resend** للبريد (تحقق + استعادة كلمة المرور عند التفعيل)
-- **Organizations** — SaaS multi-tenancy مع تبديل المساحة
+- **Onboarding wizard** بعد التسجيل
+- **2FA** + إدارة الجلسات
+- **Resend** للبريد (تحقق + استعادة + دعوات الفريق)
+- **Organizations** — multi-tenancy + **دعوات الأعضاء** + حدود الخطط
 - **Stripe Billing** — خطط FREE / PRO / ENTERPRISE
 - أدوار وصلاحيات تفصيلية (Server-side enforcement)
 - لوحة تحكم + لوحة إدارة
 - Audit Log
-- إعدادات النظام
-- SEO (`robots`, `sitemap`, metadata)
-- PWA manifest
-- Security headers
-- `/api/health` + `/api/stripe/webhook`
-- اختبارات Playwright smoke
+- Landing page احترافية + pricing
+- Docker Compose + CI + Playwright
 
-راجع `SAAS.md` لتفاصيل Organizations وStripe وResend.
+راجع `PRODUCT.md` و`ROADMAP.md` لخارطة الطريق الكاملة.
 
 ## الهيكل
 

@@ -14,6 +14,7 @@ import {
   setActiveOrganizationCookie,
   slugify,
 } from "@/lib/organizations";
+import { assertCanCreateOrganization } from "@/lib/organizations/limits";
 
 const organizationSchema = z.object({
   name: z.string().min(2, "اسم المساحة قصير جدًا").max(80),
@@ -75,6 +76,7 @@ export async function switchOrganization(organizationId: string) {
 
 export async function createOrganization(input: unknown) {
   const user = await requireUser();
+  await assertCanCreateOrganization(user.id);
   const values = organizationSchema.parse(input);
   const baseSlug = slugify(values.name);
   let slug = baseSlug;

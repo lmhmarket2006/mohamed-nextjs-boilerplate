@@ -118,6 +118,7 @@ async function seedAdminUser() {
       name: "Super Admin",
       email: adminEmail,
       emailVerified: true,
+      onboardingCompleted: true,
       accounts: {
         create: {
           id: crypto.randomUUID(),

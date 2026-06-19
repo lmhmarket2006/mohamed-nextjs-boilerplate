@@ -44,7 +44,7 @@ export function RegisterForm() {
     }
 
     toast.success("تم إنشاء الحساب بنجاح");
-    router.push("/dashboard");
+    router.push("/onboarding");
     router.refresh();
   }
 

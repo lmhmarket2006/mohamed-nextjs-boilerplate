@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { buildEmailTemplate } from "@/lib/email/templates";
 
 let resendClient: Resend | null = null;
 
@@ -45,14 +46,13 @@ export async function sendVerificationEmail(to: string, url: string, name: strin
   return sendEmail({
     to,
     subject: "تأكيد البريد الإلكتروني",
-    html: `
-      <div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.7">
-        <h2>مرحبًا ${name}</h2>
-        <p>اضغط على الرابط التالي لتأكيد بريدك الإلكتروني:</p>
-        <p><a href="${url}">تأكيد البريد</a></p>
-        <p>إذا لم تطلب هذا البريد، تجاهله.</p>
-      </div>
-    `,
+    html: buildEmailTemplate({
+      title: "تأكيد الحساب",
+      greeting: `مرحبًا ${name}`,
+      body: "<p>اضغط على الزر أدناه لتأكيد بريدك الإلكتروني والوصول الكامل للمنصة.</p>",
+      ctaLabel: "تأكيد البريد",
+      ctaUrl: url,
+    }),
   });
 }
 
@@ -60,13 +60,32 @@ export async function sendPasswordResetEmail(to: string, url: string, name: stri
   return sendEmail({
     to,
     subject: "استعادة كلمة المرور",
-    html: `
-      <div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.7">
-        <h2>مرحبًا ${name}</h2>
-        <p>اضغط على الرابط التالي لإعادة تعيين كلمة المرور:</p>
-        <p><a href="${url}">إعادة التعيين</a></p>
-        <p>ينتهي الرابط خلال فترة محدودة.</p>
-      </div>
-    `,
+    html: buildEmailTemplate({
+      title: "استعادة كلمة المرور",
+      greeting: `مرحبًا ${name}`,
+      body: "<p>اضغط على الزر أدناه لإعادة تعيين كلمة المرور. ينتهي الرابط خلال فترة محدودة.</p>",
+      ctaLabel: "إعادة التعيين",
+      ctaUrl: url,
+    }),
+  });
+}
+
+export async function sendOrganizationInviteEmail(input: {
+  to: string;
+  organizationName: string;
+  inviterName: string;
+  inviteUrl: string;
+}) {
+  return sendEmail({
+    to: input.to,
+    subject: `دعوة للانضمام إلى ${input.organizationName}`,
+    html: buildEmailTemplate({
+      title: "دعوة مساحة عمل",
+      greeting: "لديك دعوة جديدة",
+      body: `<p>دعاك <strong>${input.inviterName}</strong> للانضمام إلى مساحة العمل <strong>${input.organizationName}</strong>.</p>`,
+      ctaLabel: "قبول الدعوة",
+      ctaUrl: input.inviteUrl,
+      footer: "تنتهي الدعوة خلال 7 أيام.",
+    }),
   });
 }

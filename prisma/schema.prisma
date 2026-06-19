@@ -13,6 +13,8 @@ model User {
   email               String
   emailVerified       Boolean              @default(false)
   image               String?
+  twoFactorEnabled    Boolean              @default(false)
+  onboardingCompleted Boolean              @default(false)
   createdAt           DateTime             @default(now())
   updatedAt           DateTime             @updatedAt
   sessions            Session[]
@@ -20,9 +22,23 @@ model User {
   userRoles           UserRole[]
   auditLogs           AuditLog[]
   organizationMembers OrganizationMember[]
+  twoFactor           TwoFactor?
+  sentInvitations     OrganizationInvitation[] @relation("InvitationSender")
 
   @@unique([email])
   @@map("user")
+}
+
+model TwoFactor {
+  id          String  @id @default(cuid())
+  secret      String
+  backupCodes String
+  userId      String  @unique
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  verified    Boolean @default(true)
+
+  @@index([userId])
+  @@map("two_factor")
 }
 
 model Session {
@@ -150,17 +166,44 @@ model AuditLog {
 }
 
 model Organization {
-  id          String               @id @default(cuid())
-  name        String
-  slug        String               @unique
-  logo        String?
-  createdAt   DateTime             @default(now())
-  updatedAt   DateTime             @updatedAt
-  members     OrganizationMember[]
+  id           String                   @id @default(cuid())
+  name         String
+  slug         String                   @unique
+  logo         String?
+  createdAt    DateTime                 @default(now())
+  updatedAt    DateTime                 @updatedAt
+  members      OrganizationMember[]
+  invitations  OrganizationInvitation[]
   subscription Subscription?
-  auditLogs   AuditLog[]
+  auditLogs    AuditLog[]
 
   @@map("organization")
+}
+
+model OrganizationInvitation {
+  id             String           @id @default(cuid())
+  organizationId String
+  email          String
+  role           OrganizationRole @default(MEMBER)
+  token          String           @unique
+  status         InvitationStatus @default(PENDING)
+  invitedById    String
+  expiresAt      DateTime
+  createdAt      DateTime         @default(now())
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invitedBy      User             @relation("InvitationSender", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([email])
+  @@index([token])
+  @@map("organization_invitation")
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
 }
 
 model OrganizationMember {

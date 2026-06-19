@@ -1,12 +1,16 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
+import { twoFactor } from "better-auth/plugins/two-factor";
 import {
   isEmailConfigured,
   sendPasswordResetEmail,
   sendVerificationEmail,
 } from "@/lib/email/resend";
-import { createDefaultOrganization } from "@/lib/organizations";
+import {
+  createDefaultOrganization,
+  setActiveOrganizationCookie,
+} from "@/lib/organizations";
 import prisma from "@/lib/database/prisma";
 
 function getAuthSecret() {
@@ -65,7 +69,7 @@ export const auth = betterAuth({
     updateAge: 60 * 60 * 24,
   },
   trustedOrigins: [getAuthBaseUrl()],
-  plugins: [nextCookies()],
+  plugins: [nextCookies(), twoFactor()],
   databaseHooks: {
     user: {
       create: {
@@ -84,6 +88,14 @@ export const auth = betterAuth({
           }
 
           await createDefaultOrganization(user.id, user.name);
+          const firstMembership = await prisma.organizationMember.findFirst({
+            where: { userId: user.id },
+            orderBy: { createdAt: "asc" },
+          });
+
+          if (firstMembership) {
+            await setActiveOrganizationCookie(firstMembership.organizationId);
+          }
         },
       },
     },
