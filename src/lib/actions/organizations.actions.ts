@@ -101,6 +101,7 @@ export async function createOrganization(input: unknown) {
         create: {
           plan: "FREE",
           status: "active",
+          trialEndsAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
         },
       },
     },

@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SessionList } from "@/components/dashboard/session-list";
 import { TwoFactorSettings } from "@/components/dashboard/two-factor-settings";
+import { GdprPanel } from "@/components/dashboard/gdpr-panel";
 import { requireUser } from "@/lib/auth/session";
 import { getUserSessions } from "@/lib/actions/members.actions";
 
@@ -46,6 +47,15 @@ export default async function ProfilePage() {
             sessions={sessions}
             currentToken={user.session.session.token}
           />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>الخصوصية (GDPR)</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <GdprPanel />
         </CardContent>
       </Card>
     </div>

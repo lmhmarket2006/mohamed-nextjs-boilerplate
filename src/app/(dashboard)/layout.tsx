@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { dashboardNav } from "@/config/navigation";
 import { getOrganizationsOverview } from "@/lib/actions/organizations.actions";
+import { getUnreadNotificationCount } from "@/lib/actions/notifications.actions";
+import { getUserLocale } from "@/lib/actions/locale.actions";
 import { requireUser } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +20,10 @@ export default async function DashboardGroupLayout({
   }
 
   const overview = await getOrganizationsOverview();
+  const [unreadNotifications, locale] = await Promise.all([
+    getUnreadNotificationCount(),
+    getUserLocale(),
+  ]);
   const organizations = overview.memberships.map((membership) => ({
     id: membership.organizationId,
     name: membership.organization.name,
@@ -30,6 +36,8 @@ export default async function DashboardGroupLayout({
       title="لوحة التحكم"
       navItems={dashboardNav}
       userName={user.name}
+      locale={locale}
+      unreadNotifications={unreadNotifications}
       organizations={organizations}
     >
       {children}

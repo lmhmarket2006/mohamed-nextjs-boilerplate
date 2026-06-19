@@ -80,22 +80,32 @@ npm run db:seed
 npm run test:e2e
 ```
 
-## ما يتضمنه القالب (v2.0)
+## ما يتضمنه القالب (v3.0)
 
-- واجهة عربية RTL + Dark Mode
+### الأساس (v1–v2)
+- واجهة عربية RTL + Dark Mode + i18n (عربي/إنجليزي)
 - تسجيل / دخول / خروج / استعادة كلمة المرور
 - **Onboarding wizard** بعد التسجيل
 - **2FA** + إدارة الجلسات
 - **Resend** للبريد (تحقق + استعادة + دعوات الفريق)
-- **Organizations** — multi-tenancy + **دعوات الأعضاء** + حدود الخطط
+- **Organizations** — multi-tenancy + **دعوات الأعضاء** + حدود الخطط + **تجربة 14 يوم**
 - **Stripe Billing** — خطط FREE / PRO / ENTERPRISE
 - أدوار وصلاحيات تفصيلية (Server-side enforcement)
-- لوحة تحكم + لوحة إدارة
-- Audit Log
+- لوحة تحكم + لوحة إدارة + Audit Log
 - Landing page احترافية + pricing
 - Docker Compose + CI + Playwright
 
-راجع `PRODUCT.md` و`ROADMAP.md` لخارطة الطريق الكاملة.
+### المنصة (v3 — Phases 2–5)
+- **Analytics** — مقاييس المنظمة + لوحة إدارة المنصة
+- **Notifications** — إشعارات داخل التطبيق + جرس التنبيهات
+- **Webhooks** — نقاط نهاية للعملاء مع سجل التسليم
+- **Command palette** — ⌘K للتنقل السريع
+- **GDPR** — تصدير البيانات + حذف الحساب
+- **Status page** — `/status`
+- **Vertical Kits** — Booking, LMS, E-commerce, Marketplace, CRM
+- **AI Assistant** — `/ai` مع OpenAI (اختياري)
+
+راجع `PRODUCT.md` و`ROADMAP.md` و`CHANGELOG.md`.
 
 ## الهيكل
 

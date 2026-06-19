@@ -6,6 +6,7 @@ import type { OrganizationRole } from "@/generated/prisma/client";
 import { requireUser } from "@/lib/auth/session";
 import { sendOrganizationInviteEmail } from "@/lib/email/resend";
 import { createAuditLog } from "@/lib/logger/audit";
+import { notifyOrganizationAdmins } from "@/lib/notifications";
 import prisma from "@/lib/database/prisma";
 import {
   assertCanAddMember,
@@ -82,6 +83,13 @@ export async function inviteOrganizationMember(input: unknown) {
     organizationName: organization.name,
     inviterName: user.name,
     inviteUrl,
+  });
+
+  await notifyOrganizationAdmins({
+    organizationId: organization.id,
+    title: "دعوة مرسلة",
+    body: `تمت دعوة ${values.email} للانضمام.`,
+    href: "/organizations",
   });
 
   await createAuditLog({

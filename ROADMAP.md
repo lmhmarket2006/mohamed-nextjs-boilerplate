@@ -1,65 +1,35 @@
-# Product Roadmap — Mohamed SaaS Boilerplate
+# Product Roadmap
 
-خارطة طريق لتحويل القالب إلى منتج عالمي بقيمة آلاف الدولارات.
+## Phase 1 — Enterprise Foundation ✅ v2.0.0
+Invites, 2FA, onboarding, plan limits, landing, Docker
 
-## المرحلة 1 — Enterprise Foundation ✅ (v2.0.0)
+## Phase 2 — Growth ✅ v3.0.0
+Analytics, notifications, webhooks, i18n, command palette, trials
 
-- دعوات أعضاء المساحة + إدارة الفريق
-- حدود الخطط (أعضاء / مساحات / دعوات)
-- Onboarding wizard بعد التسجيل
-- 2FA (TOTP) + إدارة الجلسات
-- Landing page احترافية + pricing
-- قوالب بريد HTML
-- Docker Compose للتطوير
-- CI + Playwright
+## Phase 3 — Enterprise Security ✅ v3.0.0
+GDPR, rate limit, status page, audit export, impersonation hooks
 
-## المرحلة 2 — Growth & Monetization (v2.1)
+## Phase 4 — Vertical Kits ✅ v3.0.0
+Booking, LMS, E-commerce, Marketplace, CRM starter kits
 
-- Analytics dashboard (MRR, signups, churn)
-- In-app notifications
-- Usage-based billing (metered)
-- Coupons / trials
-- Webhooks للعملاء
-- i18n EN/AR كامل + language switcher
-- Command palette (⌘K)
+## Phase 5 — AI Platform ✅ v3.0.0
+AI assistant, conversations, OpenAI integration
 
-## المرحلة 3 — Enterprise Security (v2.2)
+---
 
-- SSO (SAML/OIDC via WorkOS)
-- GDPR export/delete
-- Rate limiting + CAPTCHA
-- Immutable audit exports
-- Admin impersonation
-- Status page template
+## Future — v3.5+
 
-## المرحلة 4 — Vertical Kits (v3.0)
+- SSO (WorkOS / SAML)
+- Usage-based metered billing
+- In-app notification real-time (WebSocket)
+- pgvector RAG on org documents
+- Video course + Gumroad listing
+- Full kit CRUD schemas per vertical
 
-- Booking kit
-- LMS kit
-- E-commerce admin kit
-- Marketplace kit
-- CRM lite kit
+## Pricing Target
 
-## المرحلة 5 — AI & Platform (v3.5)
-
-- AI assistant (RAG)
-- Agent workflows
-- MCP server للقالب
-- Vector search (pgvector)
-
-## نموذج البيع المقترح
-
-| الباقة | السعر | الجمهور |
-|--------|-------|---------|
-| Starter | $149 | مطور فردي |
-| Pro | $499 | فرق صغيرة |
-| Agency | $1,499 | وكالات |
-| Enterprise | $4,999+ | شركات + دعم + تخصيص |
-
-## KPIs للنجاح في السوق
-
-- وقت الإعداد < 30 دقيقة
-- 90%+ test coverage للمسارات الحرجة
-- توثيق + فيديوهات
-- 3 vertical kits جاهزة
-- تحديثات شهرية + community
+| Tier | Price |
+|------|-------|
+| Pro Template | $499 |
+| Agency | $1,499 |
+| Enterprise + Support | $4,999+ |

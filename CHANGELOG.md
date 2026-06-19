@@ -1,27 +1,37 @@
 # Changelog
 
+## [3.0.0] — Full Platform (Phases 2–5)
+
+### Phase 2 — Growth
+- Analytics dashboard (org + admin platform metrics)
+- In-app notifications + bell icon
+- Customer webhooks (create, test, deliveries)
+- i18n AR/EN with locale switcher
+- Command palette (⌘K)
+- 14-day trial on new organizations
+
+### Phase 3 — Enterprise Security
+- GDPR data export + account deletion
+- Rate limiting on AI API
+- Audit log CSV export (admin)
+- System status page `/status`
+- Impersonation audit hook (admin)
+
+### Phase 4 — Vertical Kits
+- Kit catalog: Booking, LMS, E-commerce, Marketplace, CRM
+- Enable/disable kits per organization
+- Kit preview pages under `/kits/[slug]`
+
+### Phase 5 — AI Platform
+- AI assistant chat at `/ai`
+- Conversation persistence
+- OpenAI integration (optional dev fallback)
+
 ## [2.0.0] — Enterprise Foundation
 
-### Added
-- Organization member invites (email + accept flow)
-- Team management (promote, remove, revoke invites)
-- Plan limits enforcement (members, orgs, invites)
-- Onboarding wizard after signup
-- 2FA (TOTP) via Better Auth
-- Active session management in profile
-- Professional landing page with features + pricing
-- HTML email templates (verification, reset, invites)
-- Docker Compose dev environment
-- `ROADMAP.md` and `PRODUCT.md`
-
-### Changed
-- Register redirects to `/onboarding` instead of dashboard
-- Dashboard requires completed onboarding
-- Active org cookie set on signup
-- Version bumped to 2.0.0
+- Organization invites, 2FA, onboarding, plan limits
+- Professional landing, Docker, email templates
 
 ## [1.0.0] — Initial SaaS release
 
-- Auth, RBAC, admin panel, audit log
-- Organizations, Stripe billing, Resend email
-- RTL Arabic UI, SEO, PWA, Playwright smoke tests
+- Auth, RBAC, admin, orgs, Stripe, Resend

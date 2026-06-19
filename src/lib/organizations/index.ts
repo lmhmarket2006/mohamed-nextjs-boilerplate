@@ -38,6 +38,7 @@ export async function createDefaultOrganization(userId: string, userName: string
         create: {
           plan: "FREE",
           status: "active",
+          trialEndsAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
         },
       },
     },
