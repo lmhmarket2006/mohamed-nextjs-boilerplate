@@ -1,10 +1,5 @@
-import { PagePlaceholder } from "@/components/shared/page-placeholder";
+import { SettingsForm } from "@/components/forms/settings-form";
 
-export default function SettingsPage() {
-  return (
-    <PagePlaceholder
-      title="الإعدادات"
-      description="سيتم إعداد إعدادات المستخدم في حزمة لوحة التحكم."
-    />
-  );
+export default async function SettingsPage() {
+  return <SettingsForm />;
 }

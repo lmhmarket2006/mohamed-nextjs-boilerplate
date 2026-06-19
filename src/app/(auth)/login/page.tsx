@@ -1,10 +1,5 @@
-import { PagePlaceholder } from "@/components/shared/page-placeholder";
+import { LoginForm } from "@/components/forms/login-form";
 
 export default function LoginPage() {
-  return (
-    <PagePlaceholder
-      title="تسجيل الدخول"
-      description="سيتم إعداد نموذج تسجيل الدخول في حزمة المصادقة."
-    />
-  );
+  return <LoginForm />;
 }

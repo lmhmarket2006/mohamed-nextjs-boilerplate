@@ -1,10 +1,5 @@
-import { PagePlaceholder } from "@/components/shared/page-placeholder";
+import { RegisterForm } from "@/components/forms/register-form";
 
 export default function RegisterPage() {
-  return (
-    <PagePlaceholder
-      title="إنشاء حساب"
-      description="سيتم إعداد نموذج التسجيل في حزمة المصادقة."
-    />
-  );
+  return <RegisterForm />;
 }

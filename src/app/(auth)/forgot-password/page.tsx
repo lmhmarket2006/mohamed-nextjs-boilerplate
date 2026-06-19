@@ -1,10 +1,5 @@
-import { PagePlaceholder } from "@/components/shared/page-placeholder";
+import { ForgotPasswordForm } from "@/components/forms/forgot-password-form";
 
 export default function ForgotPasswordPage() {
-  return (
-    <PagePlaceholder
-      title="استعادة كلمة المرور"
-      description="سيتم إعداد نموذج استعادة كلمة المرور في حزمة المصادقة."
-    />
-  );
+  return <ForgotPasswordForm />;
 }

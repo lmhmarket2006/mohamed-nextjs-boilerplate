@@ -1,10 +1,11 @@
-import { PagePlaceholder } from "@/components/shared/page-placeholder";
+import { Suspense } from "react";
+import { ResetPasswordForm } from "@/components/forms/reset-password-form";
+import { PageLoader } from "@/components/feedback/state";
 
 export default function ResetPasswordPage() {
   return (
-    <PagePlaceholder
-      title="إعادة تعيين كلمة المرور"
-      description="سيتم إعداد نموذج إعادة التعيين في حزمة المصادقة."
-    />
+    <Suspense fallback={<PageLoader />}>
+      <ResetPasswordForm />
+    </Suspense>
   );
 }

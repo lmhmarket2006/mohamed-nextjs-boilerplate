@@ -1,10 +1,13 @@
-import { PagePlaceholder } from "@/components/shared/page-placeholder";
+import { RoleForm } from "@/components/forms/role-form";
+import { getPermissions } from "@/lib/actions/roles.actions";
 
-export default function NewRolePage() {
+export default async function NewRolePage() {
+  const permissions = await getPermissions();
+
   return (
-    <PagePlaceholder
-      title="دور جديد"
-      description="سيتم إضافة نموذج إنشاء الدور في حزمة الإدارة."
+    <RoleForm
+      permissions={permissions}
+      submitLabel="إنشاء الدور"
     />
   );
 }

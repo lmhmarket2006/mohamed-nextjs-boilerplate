@@ -12,6 +12,8 @@ export const marketingNav: NavItem[] = [
 
 export const dashboardNav: NavItem[] = [
   { title: "لوحة التحكم", href: "/dashboard" },
+  { title: "مساحات العمل", href: "/organizations" },
+  { title: "الفوترة", href: "/billing" },
   { title: "الملف الشخصي", href: "/profile" },
   { title: "الإعدادات", href: "/settings" },
 ];

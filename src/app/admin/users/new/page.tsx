@@ -1,10 +1,13 @@
-import { PagePlaceholder } from "@/components/shared/page-placeholder";
+import { UserForm } from "@/components/forms/user-form";
+import { getRoles } from "@/lib/actions/roles.actions";
 
-export default function NewUserPage() {
+export default async function NewUserPage() {
+  const roles = await getRoles();
+
   return (
-    <PagePlaceholder
-      title="مستخدم جديد"
-      description="سيتم إضافة نموذج إنشاء المستخدم في حزمة الإدارة."
+    <UserForm
+      roles={roles.map((role) => ({ id: role.id, label: role.label }))}
+      submitLabel="إنشاء المستخدم"
     />
   );
 }

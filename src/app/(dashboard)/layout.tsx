@@ -1,28 +1,32 @@
-import Link from "next/link";
+import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { dashboardNav } from "@/config/navigation";
+import { getOrganizationsOverview } from "@/lib/actions/organizations.actions";
+import { requireUser } from "@/lib/auth/session";
 
-export default function DashboardLayout({
+export const dynamic = "force-dynamic";
+
+export default async function DashboardGroupLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const user = await requireUser();
+  const overview = await getOrganizationsOverview();
+  const organizations = overview.memberships.map((membership) => ({
+    id: membership.organizationId,
+    name: membership.organization.name,
+    plan: membership.organization.subscription?.plan ?? "FREE",
+    active: membership.organizationId === overview.activeOrganizationId,
+  }));
+
   return (
-    <div className="flex min-h-full flex-col lg:flex-row">
-      <aside className="border-b border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950 lg:min-h-full lg:w-64 lg:border-b-0 lg:border-l">
-        <p className="mb-4 text-sm font-semibold">لوحة التحكم</p>
-        <nav className="flex flex-col gap-2">
-          {dashboardNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-lg px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-white dark:text-zinc-300 dark:hover:bg-zinc-900"
-            >
-              {item.title}
-            </Link>
-          ))}
-        </nav>
-      </aside>
-      <div className="flex-1">{children}</div>
-    </div>
+    <DashboardShell
+      title="لوحة التحكم"
+      navItems={dashboardNav}
+      userName={user.name}
+      organizations={organizations}
+    >
+      {children}
+    </DashboardShell>
   );
 }

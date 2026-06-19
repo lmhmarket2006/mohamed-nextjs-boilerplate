@@ -1,10 +1,31 @@
-import { PagePlaceholder } from "@/components/shared/page-placeholder";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { getPermissions } from "@/lib/actions/roles.actions";
 
-export default function AdminPermissionsPage() {
+export default async function AdminPermissionsPage() {
+  const permissions = await getPermissions();
+  const grouped = permissions.reduce<Record<string, typeof permissions>>((acc, permission) => {
+    acc[permission.resource] ??= [];
+    acc[permission.resource].push(permission);
+    return acc;
+  }, {});
+
   return (
-    <PagePlaceholder
-      title="الصلاحيات"
-      description="سيتم إضافة إدارة الصلاحيات في حزمة الأدوار والصلاحيات."
-    />
+    <div className="space-y-4">
+      {Object.entries(grouped).map(([resource, items]) => (
+        <Card key={resource}>
+          <CardHeader>
+            <CardTitle>{resource}</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
+            {items.map((permission) => (
+              <Badge key={permission.id} variant="secondary">
+                {permission.key}
+              </Badge>
+            ))}
+          </CardContent>
+        </Card>
+      ))}
+    </div>
   );
 }

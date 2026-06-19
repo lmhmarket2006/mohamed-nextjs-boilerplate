@@ -1,3 +1,0 @@
-# Auth API routes will be added in the authentication package.
-
-Better Auth handler route: `src/app/api/auth/[...all]/route.ts`

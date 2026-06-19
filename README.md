@@ -1,21 +1,22 @@
-# Mohamed Next.js Boilerplate
+# Mohamed Next.js SaaS Boilerplate
 
-قالب Next.js احترافي قابل لإعادة الاستخدام للمتاجر، الفنادق، الأكاديميات، أنظمة الحجز، لوحات الإدارة والمواقع الخدمية.
+قالب **SaaS** احترافي قابل لإعادة الاستخدام: مصادقة، أدوار، صلاحيات، لوحة إدارة، سجل حركات، RTL، PWA، وSEO.
 
 ## التقنيات
 
 - Next.js 16 (App Router)
 - TypeScript
-- Tailwind CSS
-- PostgreSQL (لاحقًا)
-- Prisma ORM (لاحقًا)
-- Better Auth (لاحقًا)
+- Tailwind CSS 4
+- PostgreSQL + Prisma 7
+- Better Auth
+- React Hook Form + Zod
+- Playwright
 
-## متطلبات التشغيل
+## المتطلبات
 
 - Node.js 20.9+
+- PostgreSQL 15+
 - npm 10+
-- PostgreSQL 15+ (للحزم القادمة)
 
 ## التثبيت
 
@@ -26,47 +27,92 @@ npm install
 cp .env.example .env
 ```
 
-## التشغيل المحلي
+عدّل `.env` وخصوصًا:
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/mohamed_boilerplate?schema=public"
+BETTER_AUTH_SECRET="至少-32-char-secret"
+```
+
+## قاعدة البيانات
+
+```bash
+# أنشئ قاعدة البيانات
+psql -U postgres -c "CREATE DATABASE mohamed_boilerplate;"
+
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+```
+
+## التشغيل
 
 ```bash
 npm run dev
 ```
 
-ثم افتح [http://localhost:3000](http://localhost:3000).
+افتح: http://localhost:3000
 
-## أوامر مفيدة
+## بيانات الدخول التجريبية (بعد seed)
+
+| الحقل | القيمة |
+|-------|--------|
+| البريد | `admin@example.com` |
+| كلمة المرور | القيمة في `ADMIN_PASSWORD` داخل `.env` (افتراضي: `ChangeThisPassword123`) |
+
+## الأوامر
 
 ```bash
-npm run lint
+npm run dev
 npm run build
+npm run lint
 npm run typecheck
-npm run db:generate
-npm run db:migrate
+npm run db:studio
 npm run db:seed
 npm run test:e2e
 ```
 
-## الحالة الحالية
+## ما يتضمنه القالب
 
-- [x] الحزمة 0: مواصفات القالب (`BOILERPLATE-SPEC.md`)
-- [x] الحزمة 1: مشروع Next.js يعمل محليًا
-- [x] الحزمة 2: الهيكل والتنظيم الاحترافي
-- [ ] الهوية البصرية وRTL المتقدم
-- [ ] PostgreSQL وPrisma
-- [ ] Better Auth
-- [ ] الأدوار والصلاحيات
-- [ ] لوحة التحكم الكاملة
-- [ ] SEO وPWA الكامل
-- [ ] Audit Logs
-- [ ] الاختبارات
+- واجهة عربية RTL + Dark Mode
+- تسجيل / دخول / خروج / استعادة كلمة المرور
+- **Resend** للبريد (تحقق + استعادة كلمة المرور عند التفعيل)
+- **Organizations** — SaaS multi-tenancy مع تبديل المساحة
+- **Stripe Billing** — خطط FREE / PRO / ENTERPRISE
+- أدوار وصلاحيات تفصيلية (Server-side enforcement)
+- لوحة تحكم + لوحة إدارة
+- Audit Log
+- إعدادات النظام
+- SEO (`robots`, `sitemap`, metadata)
+- PWA manifest
+- Security headers
+- `/api/health` + `/api/stripe/webhook`
+- اختبارات Playwright smoke
 
-## التوثيق
+راجع `SAAS.md` لتفاصيل Organizations وStripe وResend.
 
-- `BOILERPLATE-SPEC.md` — مواصفات القالب
-- `ARCHITECTURE.md` — هيكل المشروع
-- `AGENTS.md` — تعليمات أدوات الذكاء الاصطناعي
-- `CHANGELOG.md` — سجل التغييرات
+## الهيكل
+
+راجع `ARCHITECTURE.md` و`BOILERPLATE-SPEC.md`.
+
+## النشر
+
+- **Vercel:** اربط المستودع واضبط env vars
+- **Railway:** PostgreSQL + Node service + `npm run db:deploy`
+- **Stripe Webhook:** `https://your-domain.com/api/stripe/webhook`
+
+## GitHub Template
+
+```bash
+git remote add origin https://github.com/lmhmarket2006/mohamed-nextjs-boilerplate.git
+git branch -M main
+git push -u origin main
+git tag -a v1.0.0 -m "First stable SaaS boilerplate release"
+git push origin v1.0.0
+```
+
+ثم من GitHub: **Settings → General → Template repository** ✅
 
 ## الترخيص
 
-استخدم هذا القالب في مشاريعك الخاصة وخصّصه حسب احتياجك.
+استخدمه وخصّصه حسب مشروعك.
