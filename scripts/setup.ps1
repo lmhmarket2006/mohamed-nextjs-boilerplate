@@ -35,6 +35,12 @@ Write-Host "==> Typecheck + build..." -ForegroundColor Cyan
 npm run typecheck
 npm run build
 
+Write-Host "==> Installing Playwright browsers..." -ForegroundColor Cyan
+npx playwright install chromium
+
+Write-Host "==> Running e2e smoke tests..." -ForegroundColor Cyan
+npm run test:e2e
+
 Write-Host ""
 Write-Host "Setup complete." -ForegroundColor Green
 Write-Host "  npm run dev" -ForegroundColor White
